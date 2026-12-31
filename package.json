@@ -1,0 +1,58 @@
+{
+  "name": "lazuli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A lightweight color analysis and palette generation library for JavaScript and TypeScript.",
+  "license": "MIT",
+  "homepage": "https://damaso-0.github.io/lazuli/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/damaso-0/lazuli.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.6"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "default": "./dist/browser/index.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "default": "./dist/node/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b src/core src/browser src/node",
+    "prepare": "npm run build",
+    "typecheck": "npm run build && tsc -p tsconfig.dev.json",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
+    "bench": "node --experimental-strip-types --disable-warning=ExperimentalWarning benchmarks/pipeline.bench.ts",
+    "bench:compare": "node --experimental-strip-types --disable-warning=ExperimentalWarning benchmarks/compare.bench.ts",
+    "playground": "npm run build && node --experimental-strip-types --disable-warning=ExperimentalWarning playground/serve.ts",
+    "site": "npm run build && node site/build.mjs"
+  },
+  "peerDependencies": {
+    "sharp": ">=0.33.0"
+  },
+  "peerDependenciesMeta": {
+    "sharp": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  }
+}

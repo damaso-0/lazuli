@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Lazuli · testes no navegador</title>
+<h1 id="status">Executando…</h1>
+<pre id="log"></pre>
+<script type="module">
+  // Abra em cada navegador com `npm run playground`. Usa o build de dist/.
+  import { analyzeImage } from "../dist/browser/index.js";
+  import { analyzePixels } from "../dist/core/index.js";
+  import { gradient, noise } from "./fixtures.js";
+
+  const lines = [];
+  let failures = 0;
+  async function test(name, fn) {
+    try {
+      await fn();
+      lines.push(`ok      ${name}`);
+    } catch (error) {
+      failures++;
+      lines.push(`FALHOU  ${name}\n        ${error.message}`);
+    }
+  }
+  function equal(actual, expected) {
+    const [a, b] = [JSON.stringify(actual), JSON.stringify(expected)];
+    if (a !== b) throw new Error(`${a} != ${b}`);
+  }
+  async function rejects(promise, name) {
+    const error = await promise.then(() => null, (e) => e);
+    if (!error) throw new Error("deveria falhar");
+    if (name) equal(error.name, name);
+  }
+  const summary = ({ palette }) => palette.map((c) => [c.hex, +c.share.toFixed(3)]);
+
+  // 400x200: 75% azul e 25% vermelho.
+  const canvas = Object.assign(document.createElement("canvas"), { width: 400, height: 200 });
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#1428a0";
+  context.fillRect(0, 0, 400, 200);
+  context.fillStyle = "#e61e28";
+  context.fillRect(300, 0, 100, 200);
+  const png = await new Promise((resolve) => canvas.toBlob(resolve));
+  const objectUrl = URL.createObjectURL(png);
+  const expected = [["#1428a0", 0.75], ["#e61e28", 0.25]];
+
+  await test("Blob", async () => equal(summary(await analyzeImage(png)), expected));
+  await test("File", async () => equal(summary(await analyzeImage(new File([png], "a.png"))), expected));
+  await test("string e URL", async () => {
+    equal(summary(await analyzeImage(objectUrl)), expected);
+    equal(summary(await analyzeImage(new URL(objectUrl))), expected);
+  });
+  await test("HTMLImageElement ainda carregando", async () => {
+    const image = new Image();
+    image.src = objectUrl;
+    equal(summary(await analyzeImage(image)), expected);
+  });
+  await test("ImageBitmap, que continua aberto", async () => {
+    const bitmap = await createImageBitmap(png);
+    equal(summary(await analyzeImage(bitmap)), expected);
+    equal(bitmap.width, 400);
+  });
+  await test("ImageData", async () =>
+    equal(summary(await analyzeImage(context.getImageData(0, 0, 400, 200))), expected));
+  await test("redução nativa equivale à do Core", async () => {
+    const full = context.getImageData(0, 0, 400, 200);
+    for (const quality of ["ultra-fast", "fast", "balanced", "detailed"]) {
+      equal(await analyzeImage(png, { quality }), analyzePixels(full, { quality }));
+    }
+  });
+  await test("transparência e fundo", async () => {
+    const half = Object.assign(document.createElement("canvas"), { width: 10, height: 10 });
+    const ctx = half.getContext("2d");
+    ctx.fillStyle = "#0000ff";
+    ctx.fillRect(0, 0, 5, 10);
+    const blob = await new Promise((resolve) => half.toBlob(resolve));
+    equal(summary(await analyzeImage(blob)), [["#0000ff", 1]]);
+    const composed = summary(await analyzeImage(blob, { background: { r: 255, g: 255, b: 255 } }));
+    equal(composed.sort(), [["#0000ff", 0.5], ["#ffffff", 0.5]]);
+  });
+  await test("dentro de um Worker", async () => {
+    const source = `import { analyzeImage } from "${new URL("../dist/browser/index.js", location.href)}";
+      onmessage = async ({ data }) => postMessage(await analyzeImage(data));`;
+    const worker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })), { type: "module" });
+    const result = await new Promise((resolve, reject) => {
+      worker.onmessage = ({ data }) => resolve(data);
+      worker.onerror = () => reject(new Error("erro no Worker"));
+      worker.postMessage(png);
+    });
+    worker.terminate();
+    equal(summary(result), expected);
+  });
+  await test("erros: 404, arquivo inválido e cancelamento", async () => {
+    await rejects(analyzeImage("/nao-existe.png"));
+    await rejects(analyzeImage(new Blob(["não é imagem"])));
+    await rejects(analyzeImage(objectUrl, { signal: AbortSignal.abort() }), "AbortError");
+  });
+  await test("mesmos pixels, mesmo resultado que no Node.js", async () => {
+    const reference = await (await fetch("./determinism.json")).json();
+    equal(analyzePixels(gradient(), { colors: 12 }), reference.gradient);
+    equal(analyzePixels(noise(), { colors: 12, quality: "detailed" }), reference.noise);
+  });
+
+  document.getElementById("status").textContent = failures ? `${failures} falha(s)` : "Tudo passou";
+  document.getElementById("log").textContent = lines.join("\n");
+</script>
+</html>

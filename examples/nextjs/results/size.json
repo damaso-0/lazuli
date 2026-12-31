@@ -1,0 +1,37 @@
+{
+  "lazuli": {
+    "minKB": 7.1,
+    "gzipKB": 3.5,
+    "brotliKB": 3,
+    "discoKB": 142,
+    "pacotes": 1
+  },
+  "colorthief": {
+    "minKB": 16.4,
+    "gzipKB": 6.7,
+    "brotliKB": 5.8,
+    "discoKB": 1656,
+    "pacotes": 1
+  },
+  "node-vibrant": {
+    "minKB": 14.5,
+    "gzipKB": 5.2,
+    "brotliKB": 4.6,
+    "discoKB": 20099,
+    "pacotes": 63
+  },
+  "extract-colors": {
+    "minKB": 5.8,
+    "gzipKB": 2.2,
+    "brotliKB": 2,
+    "discoKB": 192,
+    "pacotes": 1
+  },
+  "fast-average-color": {
+    "minKB": 6.6,
+    "gzipKB": 2.6,
+    "brotliKB": 2.3,
+    "discoKB": 76,
+    "pacotes": 1
+  }
+}

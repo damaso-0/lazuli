@@ -1,0 +1,2360 @@
+{
+  "navegador": "Chrome/156",
+  "unidade": "ms, melhor tempo e mediana",
+  "resultados": {
+    "local.avif": {
+      "Lazuli": [
+        10.7,
+        35
+      ],
+      "Color Thief": [
+        1795.3,
+        2302.5
+      ],
+      "node-vibrant": [
+        69.1,
+        150.9
+      ],
+      "extract-colors": [
+        22,
+        39.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        2,
+        3.7
+      ]
+    },
+    "remota.webp": {
+      "Lazuli": [
+        3.1,
+        4.7
+      ],
+      "Color Thief": [
+        58.2,
+        73.6
+      ],
+      "node-vibrant": [
+        8.9,
+        11.3
+      ],
+      "extract-colors": [
+        32.7,
+        41.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.8,
+        4.5
+      ]
+    },
+    "picsum-1080.jpg": {
+      "Lazuli": [
+        2,
+        5.3
+      ],
+      "Color Thief": [
+        67,
+        84.3
+      ],
+      "node-vibrant": [
+        6.7,
+        7.4
+      ],
+      "extract-colors": [
+        28.4,
+        30.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.9
+      ]
+    },
+    "picsum-1015.jpg": {
+      "Lazuli": [
+        2.7,
+        6.9
+      ],
+      "Color Thief": [
+        66.3,
+        85
+      ],
+      "node-vibrant": [
+        7.4,
+        8.8
+      ],
+      "extract-colors": [
+        22.1,
+        23.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.9
+      ]
+    },
+    "picsum-1025.jpg": {
+      "Lazuli": [
+        2.3,
+        4.3
+      ],
+      "Color Thief": [
+        68.1,
+        137.6
+      ],
+      "node-vibrant": [
+        6.7,
+        12.2
+      ],
+      "extract-colors": [
+        21.4,
+        44.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.9,
+        3.9
+      ]
+    },
+    "picsum-292.jpg": {
+      "Lazuli": [
+        3,
+        7.3
+      ],
+      "Color Thief": [
+        66.5,
+        147.3
+      ],
+      "node-vibrant": [
+        7.6,
+        14.6
+      ],
+      "extract-colors": [
+        23.5,
+        47.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.8,
+        3.7
+      ]
+    },
+    "sintetica.png": {
+      "Lazuli": [
+        0.9,
+        1.2
+      ],
+      "Color Thief": [
+        32.1,
+        40.7
+      ],
+      "node-vibrant": [
+        5,
+        5.7
+      ],
+      "extract-colors": [
+        7,
+        7.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        2.1,
+        2.2
+      ]
+    },
+    "base/0.jpg": {
+      "Lazuli": [
+        1.2,
+        3.6
+      ],
+      "Color Thief": [
+        70.8,
+        88.6
+      ],
+      "node-vibrant": [
+        7.5,
+        8.7
+      ],
+      "extract-colors": [
+        12.9,
+        14
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/10.jpg": {
+      "Lazuli": [
+        1.6,
+        5.2
+      ],
+      "Color Thief": [
+        82.5,
+        93
+      ],
+      "node-vibrant": [
+        6.9,
+        8.2
+      ],
+      "extract-colors": [
+        14.8,
+        15.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/20.jpg": {
+      "Lazuli": [
+        2,
+        5.9
+      ],
+      "Color Thief": [
+        65.7,
+        107.9
+      ],
+      "node-vibrant": [
+        7,
+        8.7
+      ],
+      "extract-colors": [
+        18.4,
+        19.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/30.jpg": {
+      "Lazuli": [
+        3.3,
+        5.8
+      ],
+      "Color Thief": [
+        153.9,
+        166.7
+      ],
+      "node-vibrant": [
+        10.6,
+        11.3
+      ],
+      "extract-colors": [
+        38.3,
+        38.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.3,
+        3.4
+      ]
+    },
+    "base/40.jpg": {
+      "Lazuli": [
+        2.5,
+        11.5
+      ],
+      "Color Thief": [
+        132.3,
+        144.7
+      ],
+      "node-vibrant": [
+        11.8,
+        14.7
+      ],
+      "extract-colors": [
+        37.4,
+        40.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.6
+      ]
+    },
+    "base/50.jpg": {
+      "Lazuli": [
+        2.2,
+        7.1
+      ],
+      "Color Thief": [
+        90.6,
+        163.7
+      ],
+      "node-vibrant": [
+        8.3,
+        11.2
+      ],
+      "extract-colors": [
+        18.7,
+        20.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.9,
+        2.4
+      ]
+    },
+    "base/60.jpg": {
+      "Lazuli": [
+        1.2,
+        2.9
+      ],
+      "Color Thief": [
+        69.7,
+        85.6
+      ],
+      "node-vibrant": [
+        6.6,
+        8.3
+      ],
+      "extract-colors": [
+        11,
+        11.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.5,
+        1.6
+      ]
+    },
+    "base/70.jpg": {
+      "Lazuli": [
+        1.6,
+        3.4
+      ],
+      "Color Thief": [
+        73.1,
+        85
+      ],
+      "node-vibrant": [
+        6.7,
+        8.3
+      ],
+      "extract-colors": [
+        15.5,
+        16.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/80.jpg": {
+      "Lazuli": [
+        1.1,
+        2.7
+      ],
+      "Color Thief": [
+        63.3,
+        82.6
+      ],
+      "node-vibrant": [
+        6.5,
+        6.9
+      ],
+      "extract-colors": [
+        7.7,
+        8.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/91.jpg": {
+      "Lazuli": [
+        1.3,
+        3.5
+      ],
+      "Color Thief": [
+        67,
+        84.4
+      ],
+      "node-vibrant": [
+        6.8,
+        8.1
+      ],
+      "extract-colors": [
+        9.6,
+        10
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/102.jpg": {
+      "Lazuli": [
+        2.4,
+        6.7
+      ],
+      "Color Thief": [
+        81.4,
+        94.8
+      ],
+      "node-vibrant": [
+        7.1,
+        8.8
+      ],
+      "extract-colors": [
+        19.3,
+        19.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.9
+      ]
+    },
+    "base/113.jpg": {
+      "Lazuli": [
+        3,
+        9.4
+      ],
+      "Color Thief": [
+        127.9,
+        141.7
+      ],
+      "node-vibrant": [
+        11.2,
+        11.7
+      ],
+      "extract-colors": [
+        34.7,
+        39.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.4,
+        3.5
+      ]
+    },
+    "base/123.jpg": {
+      "Lazuli": [
+        2.6,
+        7.8
+      ],
+      "Color Thief": [
+        140.8,
+        156.2
+      ],
+      "node-vibrant": [
+        11.5,
+        13.8
+      ],
+      "extract-colors": [
+        20.1,
+        20.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.4,
+        3.5
+      ]
+    },
+    "base/133.jpg": {
+      "Lazuli": [
+        3.1,
+        6.1
+      ],
+      "Color Thief": [
+        80.2,
+        100.1
+      ],
+      "node-vibrant": [
+        7.4,
+        8.8
+      ],
+      "extract-colors": [
+        19.6,
+        20.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        2
+      ]
+    },
+    "base/144.jpg": {
+      "Lazuli": [
+        1.2,
+        2.2
+      ],
+      "Color Thief": [
+        69.5,
+        86
+      ],
+      "node-vibrant": [
+        6.6,
+        7.7
+      ],
+      "extract-colors": [
+        7.9,
+        8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/156.jpg": {
+      "Lazuli": [
+        1.4,
+        4.8
+      ],
+      "Color Thief": [
+        69.2,
+        94.5
+      ],
+      "node-vibrant": [
+        7,
+        8.4
+      ],
+      "extract-colors": [
+        17.6,
+        17.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/166.jpg": {
+      "Lazuli": [
+        1.6,
+        2.8
+      ],
+      "Color Thief": [
+        68.1,
+        84.6
+      ],
+      "node-vibrant": [
+        6.6,
+        7.1
+      ],
+      "extract-colors": [
+        11.2,
+        12.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/176.jpg": {
+      "Lazuli": [
+        2.3,
+        5.1
+      ],
+      "Color Thief": [
+        82.1,
+        99.2
+      ],
+      "node-vibrant": [
+        7.6,
+        8.7
+      ],
+      "extract-colors": [
+        16.4,
+        17.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/186.jpg": {
+      "Lazuli": [
+        2.5,
+        5.2
+      ],
+      "Color Thief": [
+        130.3,
+        146.6
+      ],
+      "node-vibrant": [
+        10.9,
+        11.5
+      ],
+      "extract-colors": [
+        32.7,
+        35.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.3,
+        3.4
+      ]
+    },
+    "base/196.jpg": {
+      "Lazuli": [
+        2.4,
+        5
+      ],
+      "Color Thief": [
+        139.8,
+        168.1
+      ],
+      "node-vibrant": [
+        11,
+        13.7
+      ],
+      "extract-colors": [
+        21.6,
+        22.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.2,
+        3.4
+      ]
+    },
+    "base/208.jpg": {
+      "Lazuli": [
+        1.7,
+        5.1
+      ],
+      "Color Thief": [
+        84.1,
+        90
+      ],
+      "node-vibrant": [
+        7,
+        8.7
+      ],
+      "extract-colors": [
+        13.6,
+        14.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/218.jpg": {
+      "Lazuli": [
+        1.4,
+        3.5
+      ],
+      "Color Thief": [
+        63.6,
+        71.7
+      ],
+      "node-vibrant": [
+        6.8,
+        7.3
+      ],
+      "extract-colors": [
+        13.4,
+        13.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/230.jpg": {
+      "Lazuli": [
+        1.3,
+        3.4
+      ],
+      "Color Thief": [
+        67.6,
+        85.6
+      ],
+      "node-vibrant": [
+        6.8,
+        8
+      ],
+      "extract-colors": [
+        14.4,
+        15.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/240.jpg": {
+      "Lazuli": [
+        1.1,
+        2.6
+      ],
+      "Color Thief": [
+        63.9,
+        82.4
+      ],
+      "node-vibrant": [
+        6.6,
+        8.1
+      ],
+      "extract-colors": [
+        7.9,
+        8.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/252.jpg": {
+      "Lazuli": [
+        1,
+        3.4
+      ],
+      "Color Thief": [
+        70.6,
+        88.3
+      ],
+      "node-vibrant": [
+        6.4,
+        8.5
+      ],
+      "extract-colors": [
+        7.8,
+        8.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/263.jpg": {
+      "Lazuli": [
+        2.6,
+        9
+      ],
+      "Color Thief": [
+        70,
+        157.6
+      ],
+      "node-vibrant": [
+        7.3,
+        11.9
+      ],
+      "extract-colors": [
+        15.1,
+        30.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        5.1
+      ]
+    },
+    "base/273.jpg": {
+      "Lazuli": [
+        2.6,
+        8.8
+      ],
+      "Color Thief": [
+        135.3,
+        170.2
+      ],
+      "node-vibrant": [
+        11.7,
+        14.7
+      ],
+      "extract-colors": [
+        27.7,
+        32.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        4
+      ]
+    },
+    "base/283.jpg": {
+      "Lazuli": [
+        1.9,
+        3.9
+      ],
+      "Color Thief": [
+        81,
+        105.1
+      ],
+      "node-vibrant": [
+        7.6,
+        7.9
+      ],
+      "extract-colors": [
+        20.9,
+        22
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/295.jpg": {
+      "Lazuli": [
+        1.2,
+        2.5
+      ],
+      "Color Thief": [
+        66.8,
+        78.7
+      ],
+      "node-vibrant": [
+        6.6,
+        6.9
+      ],
+      "extract-colors": [
+        19.1,
+        20.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.5,
+        1.6
+      ]
+    },
+    "base/307.jpg": {
+      "Lazuli": [
+        1,
+        3.2
+      ],
+      "Color Thief": [
+        70.7,
+        74.4
+      ],
+      "node-vibrant": [
+        6.7,
+        7.7
+      ],
+      "extract-colors": [
+        21.8,
+        22.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        2.4
+      ]
+    },
+    "base/317.jpg": {
+      "Lazuli": [
+        2.3,
+        4.3
+      ],
+      "Color Thief": [
+        84.2,
+        95.5
+      ],
+      "node-vibrant": [
+        7.4,
+        8.1
+      ],
+      "extract-colors": [
+        16.9,
+        17
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        2.3
+      ]
+    },
+    "base/327.jpg": {
+      "Lazuli": [
+        1.6,
+        2.8
+      ],
+      "Color Thief": [
+        75.2,
+        84
+      ],
+      "node-vibrant": [
+        6.7,
+        6.8
+      ],
+      "extract-colors": [
+        15.2,
+        16.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.9
+      ]
+    },
+    "base/339.jpg": {
+      "Lazuli": [
+        2.5,
+        5
+      ],
+      "Color Thief": [
+        119.6,
+        124.9
+      ],
+      "node-vibrant": [
+        10.8,
+        13
+      ],
+      "extract-colors": [
+        13.2,
+        14.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        4,
+        4.9
+      ]
+    },
+    "base/350.jpg": {
+      "Lazuli": [
+        2.3,
+        7.3
+      ],
+      "Color Thief": [
+        137.5,
+        175.1
+      ],
+      "node-vibrant": [
+        12.4,
+        14.2
+      ],
+      "extract-colors": [
+        28.4,
+        29
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.6
+      ]
+    },
+    "base/361.jpg": {
+      "Lazuli": [
+        1.5,
+        5
+      ],
+      "Color Thief": [
+        84.1,
+        98.7
+      ],
+      "node-vibrant": [
+        8.2,
+        8.5
+      ],
+      "extract-colors": [
+        20.3,
+        21.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        2
+      ]
+    },
+    "base/371.jpg": {
+      "Lazuli": [
+        2.2,
+        5.6
+      ],
+      "Color Thief": [
+        80,
+        90.8
+      ],
+      "node-vibrant": [
+        7.2,
+        8.4
+      ],
+      "extract-colors": [
+        19.9,
+        20.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/381.jpg": {
+      "Lazuli": [
+        1.8,
+        4
+      ],
+      "Color Thief": [
+        68.7,
+        98.6
+      ],
+      "node-vibrant": [
+        7.1,
+        8.4
+      ],
+      "extract-colors": [
+        17.8,
+        19.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/391.jpg": {
+      "Lazuli": [
+        1.2,
+        1.6
+      ],
+      "Color Thief": [
+        65.8,
+        85.2
+      ],
+      "node-vibrant": [
+        6.5,
+        6.5
+      ],
+      "extract-colors": [
+        13,
+        14.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        2
+      ]
+    },
+    "base/402.jpg": {
+      "Lazuli": [
+        3.4,
+        6.8
+      ],
+      "Color Thief": [
+        62.5,
+        158.1
+      ],
+      "node-vibrant": [
+        6.9,
+        8.6
+      ],
+      "extract-colors": [
+        24,
+        24.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        2
+      ]
+    },
+    "base/412.jpg": {
+      "Lazuli": [
+        2.4,
+        5.5
+      ],
+      "Color Thief": [
+        136.4,
+        156.9
+      ],
+      "node-vibrant": [
+        11.6,
+        13.6
+      ],
+      "extract-colors": [
+        21.8,
+        22.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.6
+      ]
+    },
+    "base/424.jpg": {
+      "Lazuli": [
+        2.2,
+        5.1
+      ],
+      "Color Thief": [
+        81.2,
+        96.9
+      ],
+      "node-vibrant": [
+        7.2,
+        8.4
+      ],
+      "extract-colors": [
+        18.7,
+        19.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.9
+      ]
+    },
+    "base/434.jpg": {
+      "Lazuli": [
+        1.7,
+        3.9
+      ],
+      "Color Thief": [
+        69.2,
+        100.6
+      ],
+      "node-vibrant": [
+        7,
+        8.4
+      ],
+      "extract-colors": [
+        17.9,
+        18.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/445.jpg": {
+      "Lazuli": [
+        1.2,
+        3.6
+      ],
+      "Color Thief": [
+        69.8,
+        86.7
+      ],
+      "node-vibrant": [
+        7,
+        8.4
+      ],
+      "extract-colors": [
+        15.2,
+        17.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.5,
+        1.8
+      ]
+    },
+    "base/455.jpg": {
+      "Lazuli": [
+        1.2,
+        5.6
+      ],
+      "Color Thief": [
+        70,
+        85.6
+      ],
+      "node-vibrant": [
+        6.8,
+        8.2
+      ],
+      "extract-colors": [
+        14.7,
+        16.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/467.jpg": {
+      "Lazuli": [
+        1.1,
+        2.3
+      ],
+      "Color Thief": [
+        63.7,
+        84
+      ],
+      "node-vibrant": [
+        6.4,
+        6.7
+      ],
+      "extract-colors": [
+        7.4,
+        7.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/478.jpg": {
+      "Lazuli": [
+        5.3,
+        13.1
+      ],
+      "Color Thief": [
+        163.8,
+        179.2
+      ],
+      "node-vibrant": [
+        13.7,
+        15.4
+      ],
+      "extract-colors": [
+        43.3,
+        44.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.6,
+        3.6
+      ]
+    },
+    "base/488.jpg": {
+      "Lazuli": [
+        4,
+        15.1
+      ],
+      "Color Thief": [
+        130.5,
+        176.6
+      ],
+      "node-vibrant": [
+        11.9,
+        15.1
+      ],
+      "extract-colors": [
+        36.7,
+        40.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.7
+      ]
+    },
+    "base/499.jpg": {
+      "Lazuli": [
+        1.9,
+        5.7
+      ],
+      "Color Thief": [
+        83.5,
+        141.4
+      ],
+      "node-vibrant": [
+        8.2,
+        9.6
+      ],
+      "extract-colors": [
+        16.8,
+        17.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.8,
+        2.2
+      ]
+    },
+    "base/509.jpg": {
+      "Lazuli": [
+        2.3,
+        5.4
+      ],
+      "Color Thief": [
+        85.5,
+        100
+      ],
+      "node-vibrant": [
+        7.4,
+        8.2
+      ],
+      "extract-colors": [
+        21.2,
+        22.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.9
+      ]
+    },
+    "base/519.jpg": {
+      "Lazuli": [
+        1.9,
+        4.1
+      ],
+      "Color Thief": [
+        70.1,
+        98.3
+      ],
+      "node-vibrant": [
+        7,
+        8.5
+      ],
+      "extract-colors": [
+        19.2,
+        20.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/529.jpg": {
+      "Lazuli": [
+        1.6,
+        4.6
+      ],
+      "Color Thief": [
+        61.1,
+        71.8
+      ],
+      "node-vibrant": [
+        6.8,
+        6.9
+      ],
+      "extract-colors": [
+        17.4,
+        18
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/539.jpg": {
+      "Lazuli": [
+        1,
+        2.4
+      ],
+      "Color Thief": [
+        74.2,
+        83.3
+      ],
+      "node-vibrant": [
+        7.4,
+        7.7
+      ],
+      "extract-colors": [
+        7.9,
+        8.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/550.jpg": {
+      "Lazuli": [
+        3.3,
+        9.1
+      ],
+      "Color Thief": [
+        97.7,
+        144.6
+      ],
+      "node-vibrant": [
+        11.9,
+        14.5
+      ],
+      "extract-colors": [
+        26.6,
+        27.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.6,
+        3.9
+      ]
+    },
+    "base/560.jpg": {
+      "Lazuli": [
+        2.7,
+        8.5
+      ],
+      "Color Thief": [
+        85.6,
+        198
+      ],
+      "node-vibrant": [
+        9.9,
+        13.2
+      ],
+      "extract-colors": [
+        20.6,
+        39.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        2,
+        3.5
+      ]
+    },
+    "base/571.jpg": {
+      "Lazuli": [
+        1.2,
+        3.2
+      ],
+      "Color Thief": [
+        70.8,
+        99.8
+      ],
+      "node-vibrant": [
+        6.9,
+        8.3
+      ],
+      "extract-colors": [
+        16,
+        16.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/582.jpg": {
+      "Lazuli": [
+        1.3,
+        3.4
+      ],
+      "Color Thief": [
+        85.3,
+        92
+      ],
+      "node-vibrant": [
+        6.8,
+        8
+      ],
+      "extract-colors": [
+        16.3,
+        18.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/596.jpg": {
+      "Lazuli": [
+        2.4,
+        5.1
+      ],
+      "Color Thief": [
+        82.9,
+        93.9
+      ],
+      "node-vibrant": [
+        7.2,
+        8.2
+      ],
+      "extract-colors": [
+        18.9,
+        20
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/608.jpg": {
+      "Lazuli": [
+        1.7,
+        4.9
+      ],
+      "Color Thief": [
+        70.8,
+        97
+      ],
+      "node-vibrant": [
+        6.9,
+        8.3
+      ],
+      "extract-colors": [
+        18.5,
+        19.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/618.jpg": {
+      "Lazuli": [
+        1.7,
+        4.6
+      ],
+      "Color Thief": [
+        125.2,
+        133.4
+      ],
+      "node-vibrant": [
+        10.7,
+        11.3
+      ],
+      "extract-colors": [
+        15.4,
+        16
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.7,
+        4
+      ]
+    },
+    "base/629.jpg": {
+      "Lazuli": [
+        2.5,
+        10.9
+      ],
+      "Color Thief": [
+        137.6,
+        147.4
+      ],
+      "node-vibrant": [
+        12,
+        13.8
+      ],
+      "extract-colors": [
+        38.1,
+        42.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.3,
+        3.4
+      ]
+    },
+    "base/641.jpg": {
+      "Lazuli": [
+        1.3,
+        4
+      ],
+      "Color Thief": [
+        68.8,
+        77
+      ],
+      "node-vibrant": [
+        6.8,
+        8.1
+      ],
+      "extract-colors": [
+        12,
+        12.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.6
+      ]
+    },
+    "base/653.jpg": {
+      "Lazuli": [
+        2.2,
+        3.6
+      ],
+      "Color Thief": [
+        83.1,
+        98.1
+      ],
+      "node-vibrant": [
+        7,
+        8.3
+      ],
+      "extract-colors": [
+        15.9,
+        16.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/663.jpg": {
+      "Lazuli": [
+        1.1,
+        4
+      ],
+      "Color Thief": [
+        65.9,
+        85.2
+      ],
+      "node-vibrant": [
+        6.6,
+        6.7
+      ],
+      "extract-colors": [
+        8.2,
+        8.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.9,
+        2.1
+      ]
+    },
+    "base/674.jpg": {
+      "Lazuli": [
+        1.6,
+        5.6
+      ],
+      "Color Thief": [
+        69.9,
+        99
+      ],
+      "node-vibrant": [
+        7,
+        9.2
+      ],
+      "extract-colors": [
+        17,
+        20.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/684.jpg": {
+      "Lazuli": [
+        1.3,
+        3
+      ],
+      "Color Thief": [
+        65.4,
+        88.4
+      ],
+      "node-vibrant": [
+        6.7,
+        6.8
+      ],
+      "extract-colors": [
+        17.1,
+        18
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/694.jpg": {
+      "Lazuli": [
+        2.9,
+        12.4
+      ],
+      "Color Thief": [
+        157.1,
+        162.7
+      ],
+      "node-vibrant": [
+        11.7,
+        13.8
+      ],
+      "extract-colors": [
+        38.5,
+        40.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.3,
+        3.8
+      ]
+    },
+    "base/705.jpg": {
+      "Lazuli": [
+        2.1,
+        6.6
+      ],
+      "Color Thief": [
+        138.5,
+        145.9
+      ],
+      "node-vibrant": [
+        11.4,
+        14
+      ],
+      "extract-colors": [
+        42.2,
+        45.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.5
+      ]
+    },
+    "base/726.jpg": {
+      "Lazuli": [
+        1.3,
+        9.4
+      ],
+      "Color Thief": [
+        71.2,
+        140.5
+      ],
+      "node-vibrant": [
+        7.8,
+        13.8
+      ],
+      "extract-colors": [
+        31.4,
+        37.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        3.5
+      ]
+    },
+    "base/737.jpg": {
+      "Lazuli": [
+        1.1,
+        3.4
+      ],
+      "Color Thief": [
+        68.1,
+        84.1
+      ],
+      "node-vibrant": [
+        7,
+        8
+      ],
+      "extract-colors": [
+        13.7,
+        15.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/757.jpg": {
+      "Lazuli": [
+        3.6,
+        6.9
+      ],
+      "Color Thief": [
+        77.5,
+        88
+      ],
+      "node-vibrant": [
+        7.7,
+        9.1
+      ],
+      "extract-colors": [
+        21.6,
+        22.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.8,
+        2
+      ]
+    },
+    "base/772.jpg": {
+      "Lazuli": [
+        1.8,
+        4
+      ],
+      "Color Thief": [
+        70.5,
+        99.2
+      ],
+      "node-vibrant": [
+        6.8,
+        8.5
+      ],
+      "extract-colors": [
+        17.1,
+        18.4
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/782.jpg": {
+      "Lazuli": [
+        1.5,
+        2.8
+      ],
+      "Color Thief": [
+        63.4,
+        84.5
+      ],
+      "node-vibrant": [
+        6.6,
+        7
+      ],
+      "extract-colors": [
+        11,
+        11.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.9
+      ]
+    },
+    "base/793.jpg": {
+      "Lazuli": [
+        2.9,
+        6.4
+      ],
+      "Color Thief": [
+        86.9,
+        175.3
+      ],
+      "node-vibrant": [
+        6.7,
+        13.4
+      ],
+      "extract-colors": [
+        17,
+        34.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        2.2,
+        3.4
+      ]
+    },
+    "base/804.jpg": {
+      "Lazuli": [
+        4.7,
+        10.6
+      ],
+      "Color Thief": [
+        163.9,
+        195
+      ],
+      "node-vibrant": [
+        12,
+        16.5
+      ],
+      "extract-colors": [
+        37.1,
+        39.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.4,
+        3.7
+      ]
+    },
+    "base/815.jpg": {
+      "Lazuli": [
+        1.7,
+        4.1
+      ],
+      "Color Thief": [
+        68.4,
+        77.6
+      ],
+      "node-vibrant": [
+        6.8,
+        8.6
+      ],
+      "extract-colors": [
+        14,
+        14.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/825.jpg": {
+      "Lazuli": [
+        1.3,
+        3.3
+      ],
+      "Color Thief": [
+        68.4,
+        86
+      ],
+      "node-vibrant": [
+        6.7,
+        6.8
+      ],
+      "extract-colors": [
+        9.9,
+        10.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/835.jpg": {
+      "Lazuli": [
+        1.6,
+        5.7
+      ],
+      "Color Thief": [
+        83.9,
+        93.2
+      ],
+      "node-vibrant": [
+        7,
+        8.1
+      ],
+      "extract-colors": [
+        15.1,
+        17.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/846.jpg": {
+      "Lazuli": [
+        2.3,
+        5.3
+      ],
+      "Color Thief": [
+        75,
+        94.5
+      ],
+      "node-vibrant": [
+        7.4,
+        8.4
+      ],
+      "extract-colors": [
+        23.4,
+        24.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.8,
+        1.9
+      ]
+    },
+    "base/858.jpg": {
+      "Lazuli": [
+        2.3,
+        4.9
+      ],
+      "Color Thief": [
+        69.5,
+        97.7
+      ],
+      "node-vibrant": [
+        7.4,
+        8.7
+      ],
+      "extract-colors": [
+        16.9,
+        18.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/868.jpg": {
+      "Lazuli": [
+        2.2,
+        5
+      ],
+      "Color Thief": [
+        130.4,
+        155.4
+      ],
+      "node-vibrant": [
+        10.9,
+        11.4
+      ],
+      "extract-colors": [
+        37.8,
+        38.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.5
+      ]
+    },
+    "base/878.jpg": {
+      "Lazuli": [
+        1.8,
+        5
+      ],
+      "Color Thief": [
+        120.3,
+        159.9
+      ],
+      "node-vibrant": [
+        11.2,
+        13.4
+      ],
+      "extract-colors": [
+        14.8,
+        16.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.8,
+        4.9
+      ]
+    },
+    "base/888.jpg": {
+      "Lazuli": [
+        1.4,
+        6.8
+      ],
+      "Color Thief": [
+        65.5,
+        160.4
+      ],
+      "node-vibrant": [
+        6.9,
+        11.8
+      ],
+      "extract-colors": [
+        12.5,
+        24.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        4.1
+      ]
+    },
+    "base/901.jpg": {
+      "Lazuli": [
+        1.5,
+        3.5
+      ],
+      "Color Thief": [
+        82.5,
+        89.5
+      ],
+      "node-vibrant": [
+        7.2,
+        8.4
+      ],
+      "extract-colors": [
+        15.4,
+        15.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.9
+      ]
+    },
+    "base/911.jpg": {
+      "Lazuli": [
+        1.3,
+        2.7
+      ],
+      "Color Thief": [
+        68.2,
+        85.2
+      ],
+      "node-vibrant": [
+        6.5,
+        6.7
+      ],
+      "extract-colors": [
+        9.2,
+        9.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    },
+    "base/923.jpg": {
+      "Lazuli": [
+        2.4,
+        5.4
+      ],
+      "Color Thief": [
+        67.1,
+        93.1
+      ],
+      "node-vibrant": [
+        8,
+        8.5
+      ],
+      "extract-colors": [
+        24.7,
+        25.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/933.jpg": {
+      "Lazuli": [
+        2.5,
+        4.2
+      ],
+      "Color Thief": [
+        71.8,
+        99.6
+      ],
+      "node-vibrant": [
+        7.7,
+        9.6
+      ],
+      "extract-colors": [
+        22.3,
+        23.6
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.8,
+        1.8
+      ]
+    },
+    "base/944.jpg": {
+      "Lazuli": [
+        2.7,
+        5.8
+      ],
+      "Color Thief": [
+        93.8,
+        156.6
+      ],
+      "node-vibrant": [
+        7.9,
+        13.5
+      ],
+      "extract-colors": [
+        28.5,
+        42.3
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.4,
+        3.4
+      ]
+    },
+    "base/954.jpg": {
+      "Lazuli": [
+        2.7,
+        5.2
+      ],
+      "Color Thief": [
+        135.7,
+        164.2
+      ],
+      "node-vibrant": [
+        11.1,
+        14
+      ],
+      "extract-colors": [
+        18.7,
+        19.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.3,
+        3.4
+      ]
+    },
+    "base/966.jpg": {
+      "Lazuli": [
+        1.3,
+        4.6
+      ],
+      "Color Thief": [
+        83.6,
+        90
+      ],
+      "node-vibrant": [
+        6.9,
+        8
+      ],
+      "extract-colors": [
+        16.2,
+        17.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/977.jpg": {
+      "Lazuli": [
+        2.8,
+        5.3
+      ],
+      "Color Thief": [
+        63.9,
+        100.2
+      ],
+      "node-vibrant": [
+        6.7,
+        8.7
+      ],
+      "extract-colors": [
+        18.7,
+        19.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.7
+      ]
+    },
+    "base/987.jpg": {
+      "Lazuli": [
+        1.7,
+        4.9
+      ],
+      "Color Thief": [
+        74.3,
+        88.8
+      ],
+      "node-vibrant": [
+        6.7,
+        6.8
+      ],
+      "extract-colors": [
+        16.4,
+        18.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.9
+      ]
+    },
+    "base/997.jpg": {
+      "Lazuli": [
+        2.4,
+        5.4
+      ],
+      "Color Thief": [
+        68.9,
+        101.7
+      ],
+      "node-vibrant": [
+        6.8,
+        8.9
+      ],
+      "extract-colors": [
+        20.4,
+        20.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.8,
+        1.9
+      ]
+    },
+    "base/1008.jpg": {
+      "Lazuli": [
+        1.2,
+        2.7
+      ],
+      "Color Thief": [
+        64.8,
+        77.9
+      ],
+      "node-vibrant": [
+        6.6,
+        7.9
+      ],
+      "extract-colors": [
+        11.3,
+        12.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.7
+      ]
+    },
+    "base/1019.jpg": {
+      "Lazuli": [
+        2.3,
+        6.4
+      ],
+      "Color Thief": [
+        134.4,
+        153.2
+      ],
+      "node-vibrant": [
+        11.1,
+        13.6
+      ],
+      "extract-colors": [
+        29.1,
+        29.8
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.3,
+        3.6
+      ]
+    },
+    "base/1029.jpg": {
+      "Lazuli": [
+        2.4,
+        7.6
+      ],
+      "Color Thief": [
+        171,
+        188.4
+      ],
+      "node-vibrant": [
+        8.1,
+        13.9
+      ],
+      "extract-colors": [
+        37.5,
+        38.9
+      ],
+      "fast-average-color (só 1 cor)": [
+        3.5,
+        3.6
+      ]
+    },
+    "base/1041.jpg": {
+      "Lazuli": [
+        2,
+        4.1
+      ],
+      "Color Thief": [
+        81.5,
+        91.7
+      ],
+      "node-vibrant": [
+        7.9,
+        8.5
+      ],
+      "extract-colors": [
+        19.5,
+        21.5
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        2.1
+      ]
+    },
+    "base/1052.jpg": {
+      "Lazuli": [
+        1.3,
+        2.8
+      ],
+      "Color Thief": [
+        69.4,
+        80
+      ],
+      "node-vibrant": [
+        6.9,
+        8.2
+      ],
+      "extract-colors": [
+        9.6,
+        10.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.8
+      ]
+    },
+    "base/1062.jpg": {
+      "Lazuli": [
+        1.2,
+        3.5
+      ],
+      "Color Thief": [
+        70.3,
+        85.4
+      ],
+      "node-vibrant": [
+        7,
+        8.1
+      ],
+      "extract-colors": [
+        14.7,
+        15.1
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.9
+      ]
+    },
+    "base/1072.jpg": {
+      "Lazuli": [
+        2.2,
+        6.4
+      ],
+      "Color Thief": [
+        84.2,
+        88.6
+      ],
+      "node-vibrant": [
+        7.3,
+        8.5
+      ],
+      "extract-colors": [
+        19.2,
+        19.7
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.6,
+        1.9
+      ]
+    },
+    "base/1082.jpg": {
+      "Lazuli": [
+        0.8,
+        3.2
+      ],
+      "Color Thief": [
+        73.3,
+        87.3
+      ],
+      "node-vibrant": [
+        6.5,
+        7.8
+      ],
+      "extract-colors": [
+        6.9,
+        7.2
+      ],
+      "fast-average-color (só 1 cor)": [
+        1.7,
+        1.8
+      ]
+    }
+  }
+}

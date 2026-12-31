@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lazuli · playground</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; background: #fff; color: #1b1f27; }
+  h1 { font-size: 24px; margin: 0; }
+  h2 { font-size: 16px; margin: 24px 0 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin: 16px 0; }
+  label { display: grid; gap: 4px; font-size: 14px; }
+  input, select { font: inherit; }
+  #colors { width: 5em; }
+  body.dragging { outline: 3px dashed #26619c; outline-offset: -8px; }
+  #preview { max-width: 100%; max-height: 320px; border-radius: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .swatch { flex: 1 1 88px; min-height: 64px; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.35; box-sizing: border-box; }
+  #error { color: #a3121b; }
+</style>
+<h1>Lazuli</h1>
+<p>Escolha uma imagem ou arraste um arquivo para esta página. Nada sai do seu computador.</p>
+<div class="controls">
+  <label>Imagem <input id="file" type="file" accept="image/*"></label>
+  <label>Cores <input id="colors" type="number" min="1" max="24" value="8"></label>
+  <label>Qualidade
+    <select id="quality">
+      <option>ultra-fast<option>fast<option selected>balanced<option>detailed
+    </select>
+  </label>
+</div>
+<p id="error" role="alert"></p>
+<main id="result" hidden>
+  <img id="preview" alt="Imagem analisada">
+  <p id="summary"></p>
+  <h2>Paleta</h2><div id="palette" class="row"></div>
+  <h2>Escala tonal do destaque (ou da dominante)</h2><div id="scale" class="row"></div>
+  <h2>Harmonia triádica</h2><div id="harmony" class="row"></div>
+</main>
+<script type="module">
+  import { analyzeImage } from "../dist/browser/index.js";
+  import { generateHarmony, generateTonalScale, pickReadableColor, rgbToHex } from "../dist/core/index.js";
+
+  const $ = (id) => document.getElementById(id);
+  let current = null;
+  let run = 0;
+
+  function show(id, colors, label) {
+    $(id).replaceChildren(...colors.map((color) => {
+      const el = document.createElement("div");
+      el.className = "swatch";
+      el.style.background = color.hex;
+      el.style.color = rgbToHex(pickReadableColor(color.rgb));
+      el.textContent = `${color.hex} ${label(color)}`;
+      return el;
+    }));
+  }
+
+  async function update() {
+    if (!current) return;
+    const id = ++run;
+    $("error").textContent = "";
+    try {
+      const start = performance.now();
+      const result = await analyzeImage(current, { colors: $("colors").valueAsNumber, quality: $("quality").value });
+      const elapsed = performance.now() - start;
+      if (id !== run) return; // uma escolha mais nova já está em andamento
+
+      const { dominant, accent, palette, characteristics: c } = result;
+      $("result").hidden = false;
+      const names = { warm: "quente", cool: "fria", neutral: "neutra" };
+      $("summary").textContent = dominant
+        ? `Dominante ${dominant.hex} · destaque ${accent?.hex ?? "nenhum"} · temperatura ${names[c.temperature]} · luminosidade ${c.lightness.toFixed(2)} · contraste ${c.contrast.toFixed(2)} · ${elapsed.toFixed(0)} ms com decodificação`
+        : "A imagem é totalmente transparente.";
+      show("palette", palette, (p) => `${(p.share * 100).toFixed(1)}%`);
+      const base = accent ?? dominant;
+      show("scale", base ? generateTonalScale(base.rgb) : [], (s) => s.step);
+      show("harmony", base ? generateHarmony(base.rgb, "triadic") : [], () => "");
+    } catch (error) {
+      if (id !== run) return;
+      $("result").hidden = true;
+      $("error").textContent = `Não foi possível analisar: ${error.message}`;
+    }
+  }
+
+  function open(file) {
+    if (!file) return;
+    current = file;
+    URL.revokeObjectURL($("preview").src);
+    $("preview").src = URL.createObjectURL(file);
+    update();
+  }
+
+  $("file").addEventListener("change", (event) => open(event.target.files[0]));
+  $("colors").addEventListener("change", update);
+  $("quality").addEventListener("change", update);
+  addEventListener("dragover", (event) => { event.preventDefault(); document.body.classList.add("dragging"); });
+  addEventListener("dragleave", () => document.body.classList.remove("dragging"));
+  addEventListener("drop", (event) => {
+    event.preventDefault();
+    document.body.classList.remove("dragging");
+    open(event.dataTransfer.files[0]);
+  });
+</script>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazuli: as cores de uma imagem</title>
+<meta name="description" content="Biblioteca JavaScript leve para extrair paletas, gerar escalas tonais e verificar contraste, no navegador e no Node.js.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 32V16a12 12 0 0 1 24 0v16z' fill='%231f3f9e' stroke='%23c9a258' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Marcellus&display=swap">
+<style>
+{{theme}}
+:root {
+  --gold-1: #f0dca6; --gold-2: #cfa75a; --gold-3: #a07a35; --gold-4: #6d4f1f;
+  --display: Marcellus, "Trajan Pro", "Palatino Linotype", Palatino, serif;
+  --text: "Albert Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  --gutter: clamp(20px, 5vw, 72px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 var(--text); color: var(--t950); background-color: var(--t50); transition: background-color .6s; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.4vw, 54px); }
+h3 { font-size: 23px; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button, .upload { transition: transform .16s var(--ease-out), background-color .6s, color .2s; }
+button:active, .upload:active { transform: scale(.97); }
+code, pre { font-family: var(--mono); font-size: 14px; }
+:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* Sala de entrada */
+.hall, .salon, footer { background-image: {{plaster}}; }
+body { background-image: {{paper}}; }
+.usage { background-image: {{marble}}; }
+.hall { position: relative; isolation: isolate; background-color: var(--t900); color: var(--t50); transition: background-color .6s; overflow: hidden; }
+nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px 28px; padding-block: 24px; font-size: 16px; }
+nav a { text-decoration-color: transparent; transition: text-decoration-color .2s; }
+nav a:hover { text-decoration-color: currentColor; }
+.entrance { display: grid; grid-template-columns: minmax(0, 1fr) min(400px, 38vw); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: 36px 64px; }
+h1 { font-size: clamp(88px, 16.4vw, 236px); line-height: 1; margin-left: -.05em; overflow: clip; }
+h1 span { display: block; }
+.lead { font-size: clamp(21px, 2vw, 27px); line-height: 1.4; margin-top: 28px; max-width: 24ch; }
+.sub { margin-top: 16px; max-width: 46ch; color: var(--t100); }
+.exhibit { position: relative; width: min(400px, 100%); justify-self: center; }
+
+/* Luz de quadro: o facho fica na parede, atrás da moldura */
+.light { position: absolute; z-index: -1; left: 50%; top: -190px; width: 1100px; height: 1000px; margin-left: -550px; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--t400) 62%, transparent), color-mix(in srgb, var(--t500) 24%, transparent) 55%, transparent); transition: opacity .5s var(--ease-out); }
+.lamp { position: relative; height: 34px; }
+.lamp::before { content: ""; position: absolute; left: 50%; top: 5px; bottom: 0; width: 6px; margin-left: -3px; background: linear-gradient(90deg, var(--gold-2), var(--gold-4)); }
+.lamp::after { content: ""; position: absolute; inset: 0 27% auto; height: 13px; border-radius: 7px 7px 2px 2px; background: linear-gradient(var(--gold-1), var(--gold-3) 70%, #fff3d2 72%); }
+#canvas { transition: opacity .32s var(--ease-out); }
+.changing .light, .changing #canvas { transition-duration: .16s; opacity: 0; }
+
+/* Moldura: as bordas de cores diferentes formam o chanfro em meia-esquadria */
+.frame { width: fit-content; margin-inline: auto; border: 20px solid; border-color: var(--gold-1) var(--gold-3) var(--gold-4) var(--gold-2); box-shadow: 0 0 0 1px var(--gold-4), 14px 26px 44px rgb(0 0 0 / .45); }
+.frame > div { border: 7px solid var(--t950); transition: border-color .6s; }
+.frame > div > div { border: 7px solid; border-color: var(--gold-4) var(--gold-2) var(--gold-1) var(--gold-3); }
+.mat { display: block; padding: clamp(12px, 2vw, 24px); background: #f7f6f2; box-shadow: inset 4px 6px 12px rgb(0 0 0 / .28); }
+#canvas { display: block; max-width: 100%; max-height: 56vh; box-shadow: 0 0 0 2px #dcd9cf; }
+.label { margin-top: 26px; }
+.label h3 { overflow-wrap: anywhere; }
+#reading { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 24px; font-size: 15px; line-height: 1.35; }
+#reading dt { font-size: 14px; color: var(--t100); }
+#reading dd { margin: 0; font-weight: 600; }
+#reading .swatch { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; align-items: center; }
+#reading .swatch dt { align-self: end; }
+#reading .swatch dd { align-self: start; font-family: var(--mono); }
+#reading .swatch button { grid-row: span 2; width: 52px; height: 62px; padding: 0; border: 4px solid #f7f6f2; border-radius: 26px 26px 0 0; background: var(--tone); box-shadow: 0 0 0 2px var(--gold-2), 4px 7px 14px rgb(0 0 0 / .35); }
+#reading .swatch button:disabled { background: none; border-style: dashed; cursor: default; }
+#thumbs { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+#thumbs button { padding: 0; border: 4px solid; border-color: var(--gold-1) var(--gold-3) var(--gold-4) var(--gold-2); background: none; line-height: 0; }
+#thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--t900), 0 0 0 5px var(--t50); }
+#thumbs canvas { width: 44px; height: 55px; }
+.upload { margin-left: auto; padding: 10px 16px; border: 1px solid var(--gold-2); cursor: pointer; font-size: 15px; line-height: 1.3; }
+.upload:focus-within { outline: 3px solid var(--gold-2); outline-offset: 3px; }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#error:not(:empty) { margin-top: 12px; font-size: 15px; }
+
+/* Arcada com a escala tonal: o pé dos arcos encosta na sala seguinte */
+.scale { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 32px; padding-bottom: 20px; }
+.scale p { font-size: 15px; color: var(--t100); }
+#arcade { display: grid; grid-template-columns: repeat(11, 1fr); gap: clamp(5px, 1.3vw, 18px); height: clamp(130px, 19vw, 250px); clip-path: inset(-20px -20px 0); }
+#arcade button { border: 0; padding: 0 0 14px; background: var(--tone); color: var(--on); border-radius: 50vw 50vw 0 0; display: grid; place-items: end center; font-size: clamp(11px, 1.3vw, 16px); outline: 1px solid var(--gold-2); outline-offset: clamp(1px, .35vw, 5px); box-shadow: 0 14px 0 var(--tone); transform-origin: bottom; }
+#arcade button:focus-visible { outline: 3px solid var(--t50); }
+.floor { height: 14px; background: var(--gold-2); border-top: 2px solid var(--gold-1); border-bottom: 3px solid var(--gold-4); }
+
+/* Salas */
+section { padding-block: clamp(72px, 10vw, 136px); }
+.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px 48px; align-items: end; margin-bottom: 48px; }
+#frieze { display: flex; height: 120px; border-block: 5px solid var(--gold-2); }
+#frieze span { flex-basis: 0; transition: background-color .6s, flex-grow .6s var(--ease-out); }
+#colors { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+#colors button { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; width: 100%; padding: 8px 0; border: 0; background: none; text-align: left; }
+#colors i { grid-row: span 3; width: 14px; border-radius: 7px 7px 0 0; }
+#colors strong { font: 600 15px/1.5 var(--mono); }
+#colors span, #colors small { font-size: 14px; line-height: 1.45; }
+
+.altars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px clamp(20px, 3vw, 44px); margin-top: 88px; }
+.altar { display: flex; gap: 5px; height: 210px; align-items: end; padding: 0 5px 5px; border-bottom: 8px solid var(--gold-3); }
+.altar button { flex: 1; height: 84%; padding: 0; border: 3px solid var(--gold-2); border-radius: 50vw 50vw 0 0; background: var(--tone); transform-origin: bottom; }
+.altar button:first-child { height: 100%; }
+.altars h3 { margin-top: 16px; }
+.altars p { font-size: 15px; }
+.readable { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 48px; align-items: center; margin-top: 88px; }
+.readable p { margin-top: 12px; }
+#plaques { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+#plaques div { padding: 18px 14px; display: grid; gap: 14px; transition: background-color .6s; }
+#plaques b { font: 400 44px/1 var(--display); }
+#plaques span { font-size: 14px; line-height: 1.4; }
+#plaques strong { display: block; font-size: 17px; }
+
+/* Comparação: parede escura fixa, para as fotos não mudarem de contexto */
+.salon { background-color: #10183a; color: #eef1fb; }
+.salon { overflow: hidden; }
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px clamp(32px, 5vw, 72px); }
+.work { position: relative; isolation: isolate; display: grid; align-content: start; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 24px; align-items: center; margin: 0; }
+.work img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 9px solid; border-color: var(--gold-1) var(--gold-3) var(--gold-4) var(--gold-2); box-shadow: 8px 14px 26px rgb(0 0 0 / .45); }
+.work::before { content: ""; position: absolute; z-index: -1; left: 22%; top: 45%; width: 760px; height: 760px; margin: -380px; background: radial-gradient(closest-side, rgb(110 140 230 / .42), rgb(110 140 230 / .13) 55%, transparent); }
+.work figcaption { grid-column: 1; margin-top: -10px; font-size: 14px; line-height: 1.4; }
+.work dl { margin: 0; display: grid; gap: 12px; }
+.work dt { font-size: 14px; line-height: 1.3; margin-bottom: 4px; }
+.work div:first-child dt { font-weight: 600; }
+.work dd { margin: 0; display: flex; height: 30px; }
+.work dd span { flex: 1; }
+
+/* Vitral: uma coluna por foto, com as cores na proporção em que aparecem */
+.window { margin-top: clamp(72px, 10vw, 136px); }
+.panes { display: flex; height: clamp(170px, 19vw, 270px); border-block: 5px solid var(--gold-2); }
+.panes i { flex: 1; }
+.picker { position: relative; }
+/* O controle cobre o vitral. A alça tem a largura de uma coluna, então os dois coincidem. */
+.picker input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; touch-action: pan-y; }
+.picker input::-webkit-slider-thumb { appearance: none; width: calc(100vw / 100); height: 100%; }
+.picker input::-moz-range-thumb { width: calc(100vw / 100); height: 100%; border: 0; }
+#marker { position: absolute; z-index: 1; left: 0; top: -9px; bottom: -9px; width: calc(1% + 6px); margin-left: -3px; border: 3px solid var(--gold-1); outline: 2px solid #10183a; }
+.picker:focus-within:has(:focus-visible) #marker { border-color: #fff; outline-color: var(--gold-2); }
+.sample { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; margin-top: 48px; }
+#photo { aspect-ratio: 3 / 2; border: 14px solid; border-color: var(--gold-1) var(--gold-3) var(--gold-4) var(--gold-2); background-color: #0b1029; background-size: cover, 1000% 1000%; box-shadow: 8px 14px 26px rgb(0 0 0 / .45); }
+#credit { font-size: 15px; }
+#mix { display: flex; height: 44px; margin: 14px 0 18px; }
+#mix span { flex-basis: 0; }
+#mixcolors { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; min-height: 104px; margin: 0; padding: 0; font-size: 14px; line-height: 1.4; }
+#mixcolors li { display: grid; grid-template-columns: 12px 1fr; column-gap: 9px; align-content: start; }
+#mixcolors i { grid-row: span 2; border-radius: 6px 6px 0 0; }
+#mixcolors strong { font-family: var(--mono); font-weight: 600; }
+
+/* Erro de cor: um ponto por foto */
+.swarm { margin: 0 0 72px; }
+.swarm > p { margin-top: 6px; font-size: 15px; }
+.rows { margin: 24px 0 0; display: grid; grid-template-columns: max-content 1fr; column-gap: 20px; font-size: 15px; }
+.rows dt { align-self: center; }
+.rows dt:first-of-type { font-weight: 600; }
+.rows dd { position: relative; height: 104px; margin: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.rows i { position: absolute; width: 7px; height: 7px; margin: -4px; border-radius: 50%; background: #959eb2; }
+.rows dt:first-of-type + dd i { background: #1f3f9e; }
+.rows b { position: absolute; inset-block: 6px; border-left: 2px solid; padding-left: 7px; font-weight: 600; line-height: 1; }
+.rows b span { background: var(--t50); box-shadow: 0 0 0 3px var(--t50); }
+.axis { position: relative; grid-column: 2; height: 24px; margin-top: 6px; font-size: 14px; }
+.axis span { position: absolute; transform: translateX(-50%); }
+
+.charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(24px, 4vw, 56px); }
+.chart p { font-size: 15px; margin: 6px 0 18px; }
+.bars { margin: 0; font-size: 15px; line-height: 1.4; }
+.bars dd + dt { margin-top: 12px; }
+.bars dt:first-of-type, .bars dt:first-of-type + dd { font-weight: 600; }
+.bars dd { margin: 0; display: flex; align-items: center; gap: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars dd i { height: 18px; width: calc((100% - 76px) * var(--size)); min-width: 2px; background: #959eb2; border-radius: 0 4px 4px 0; transform-origin: left; }
+.bars dt:first-of-type + dd i { background: #1f3f9e; }
+.limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); margin-top: 88px; padding-top: 40px; border-top: 5px solid var(--gold-2); }
+.limits p { margin-top: 10px; font-size: 16px; }
+.table { overflow-x: auto; margin-top: 88px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+caption { font: 400 clamp(26px, 3vw, 36px)/1.2 var(--display); text-align: left; padding-bottom: 20px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 20px 11px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+thead th { border-bottom: 3px solid var(--gold-2); }
+th { font-weight: 600; }
+td:nth-child(2) { font-weight: 600; }
+.method { margin-top: 32px; font-size: 15px; max-width: 78ch; }
+
+.usage { background-color: var(--t100); transition: background-color .6s; }
+h4 { margin: 28px 0 0; font: 600 16px/1.4 var(--text); }
+.rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 40px); }
+/* As linhas dos dois lados se alinham: título, caminho, requisito e exemplos */
+.room { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 8; grid-template-rows: subgrid; align-items: start; padding: clamp(20px, 3vw, 40px); background: var(--t50); border-top: 5px solid var(--gold-2); box-shadow: 0 1px 0 var(--gold-3), 0 18px 36px -18px rgb(0 0 0 / .35); transition: background-color .6s; }
+.room > h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.room > h3 + p { margin-top: 8px; }
+/* Os passos são marcos em uma linha dourada, para não parecerem botões */
+.path { list-style: none; display: grid; grid-template-columns: 1fr 1.3fr .8fr .8fr; margin: 28px 0 0; padding: 0; font-size: 15px; line-height: 1.3; }
+.path li { position: relative; padding: 32px 14px 0 0; }
+.path li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 4px; width: 13px; height: 16px; border-radius: 7px 7px 0 0; background: var(--t50); border: 2px solid var(--gold-3); }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 0; right: 0; top: 18px; border-top: 2px solid var(--gold-3); }
+.path li:last-child::before { background: var(--gold-3); }
+.path .key { font-weight: 600; }
+.path .key::before { top: -4px; width: 19px; height: 24px; border-radius: 10px 10px 0 0; background: var(--gold-1); }
+.needs { margin-top: 20px; font-size: 16px; }
+.needs strong { display: block; }
+.after { margin-top: 72px; font-size: clamp(26px, 2.6vw, 34px); }
+.after + p { margin-top: 8px; }
+.codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); }
+.code { position: relative; margin-top: 10px; }
+.code button { position: absolute; bottom: calc(100% + 8px); right: 0; padding: 4px 10px; border: 1px solid var(--gold-3); background: none; font-size: 14px; line-height: 1.3; }
+pre .s { color: var(--gold-1); }
+pre .k { color: var(--t300); }
+pre .c { color: var(--t400); font-style: italic; }
+pre { scrollbar-width: thin; scrollbar-color: var(--gold-3) var(--t950); margin: 0; padding: 22px; overflow-x: auto; background: var(--t950); color: var(--t50); line-height: 1.65; border-top: 5px solid var(--gold-2); transition: background-color .6s; }
+.notice { margin-top: 48px; }
+footer { background-color: #10183a; color: #eef1fb; padding-block: 48px; font-size: 15px; }
+footer p + p { margin-top: 8px; }
+#status { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 100%); opacity: 0; padding: 10px 18px; background: #10183a; color: #fff; border: 1px solid var(--gold-2); transition: transform .25s var(--ease-out), opacity .25s var(--ease-out); pointer-events: none; }
+#status.visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* Entrada, uma vez por visita: o nome sobe, a luz acende e os arcos crescem do rodapé */
+h1 span { animation: rise .9s var(--ease-out) both; }
+.light { animation: fade 1.2s .25s var(--ease-out) backwards; }
+.exhibit .frame { animation: settle .8s .1s var(--ease-out) backwards; }
+#arcade button { animation: rise .9s var(--delay) var(--ease-out) backwards; }
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes settle { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Ao chegar em cada parede. main.js marca .reveal e depois .seen */
+.reveal.work::before, .reveal.work img { opacity: 0; transition: opacity .9s var(--ease-out); }
+.reveal.work img { opacity: .25; }
+.reveal.work dd { clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--ease-out) .2s; }
+.reveal.window .panes { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s var(--ease-in-out); }
+.reveal.swarm i { opacity: 0; transition: opacity .5s var(--ease-out); }
+.reveal.chart dd i { transform: scaleX(0); transition: transform .9s var(--ease-out); }
+.seen.work::before, .seen.work img, .seen.swarm i { opacity: 1; }
+.seen.work dd, .seen.window .panes { clip-path: inset(0); }
+.seen.chart dd i { transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .upload:hover { background: var(--gold-2); color: #1c1407; transition-duration: .16s, .2s, .2s; }
+  #arcade button:hover:not(:active) { transform: translateY(-8px); }
+  #thumbs button:hover:not(:active) { transform: translateY(-3px); }
+}
+@media (min-width: 1021px) {
+  .works { padding-bottom: 88px; }
+  .work:nth-child(even) { translate: 0 88px; }
+}
+
+@media (max-width: 1020px) {
+  .works { grid-template-columns: minmax(0, 1fr); }
+  .altars { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .entrance, .intro, .readable, .sample, .limits, .codes, .rooms, .charts { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: clamp(88px, 27vw, 168px); }
+  nav { justify-content: flex-start; gap: 8px 20px; }
+  .lead, .sub { max-width: none; }
+  .altar { height: 160px; }
+  #plaques { grid-template-columns: repeat(2, 1fr); }
+  #arcade button { padding-bottom: 8px; }
+}
+@media (max-width: 800px) {
+  .room + .room { margin-top: 32px; }
+}
+@media (max-width: 480px) {
+  .frame { border-width: 14px; }
+  .rows { grid-template-columns: minmax(0, 1fr); }
+  .rows dt { margin-top: 14px; }
+  .rows dd { height: 92px; }
+  .axis { grid-column: 1; }
+  .work { gap: 16px; }
+  pre { padding: 18px 16px; }
+  code, pre { font-size: 13px; }
+  #mixcolors { grid-template-columns: repeat(2, 1fr); min-height: 208px; }
+  .path { grid-template-columns: minmax(0, 1fr); }
+  .path li { padding: 0 0 18px 34px; }
+  .path li::before, .path .key::before { top: 1px; left: 3px; }
+  .path .key::before { top: -3px; left: 0; }
+  .path li:not(:last-child)::after { inset: 8px auto -8px 9px; border-top: 0; border-left: 2px solid var(--gold-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Sem deslocamento; ficam só as mudanças de cor e opacidade */
+  html { scroll-behavior: auto; }
+  h1 span, .exhibit .frame, #arcade button { animation-name: fade; animation-delay: 0s; }
+  button:active, .upload:active, #arcade button:hover:not(:active), #thumbs button:hover:not(:active) { transform: none; }
+  #frieze span { transition: background-color .6s; }
+  .reveal.work dd, .reveal.window .panes { clip-path: none; transition: none; }
+  .reveal.chart dd i { transform: none; transition: none; }
+  #status, #status.visible { transform: translate(-50%, 0); }
+}
+@media print {
+  .reveal, .reveal * { clip-path: none !important; opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="hall">
+  <nav class="wrap" aria-label="Seções">
+    <a href="#cores">Cores</a><a href="#comparacao">Comparação</a><a href="#uso">Como usar</a>
+  </nav>
+  <div class="wrap entrance">
+    <div>
+      <h1><span>Lazuli</span></h1>
+      <p class="lead">Extrai as cores de uma imagem em poucos milissegundos.</p>
+      <p class="sub">Biblioteca JavaScript e TypeScript para paletas, escalas tonais, harmonias e contraste. Funciona no navegador e no Node.js, pesa {{gzip}} KB e não tem dependências.</p>
+      <p class="sub">As cores desta página vêm do quadro na parede. Troque a pintura e a sala muda com ela.</p>
+    </div>
+    <div class="exhibit">
+      <div class="light"></div>
+      <div class="lamp"></div>
+      <div class="frame"><div><div><div class="mat"><canvas id="canvas" width="1000" height="1250" role="img" aria-label="Pintura"></canvas></div></div></div></div>
+      <div class="label" aria-live="polite">
+        <h3 id="title">Arcada ao entardecer</h3>
+        <dl id="reading"></dl>
+      </div>
+      <div id="thumbs"><label class="upload">Usar minha imagem<input id="file" type="file" accept="image/*"></label></div>
+      <p id="error" role="alert"></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="scale"><h3>Onze tons a partir de <span id="base">uma cor</span></h3><p>Clique em um arco para copiar o tom.</p></div>
+    <div id="arcade"></div>
+  </div>
+  <div class="floor"></div>
+</header>
+
+<main>
+<section id="cores">
+  <div class="wrap">
+    <div class="intro">
+      <h2>A paleta na proporção em que aparece</h2>
+      <p>Cada faixa ocupa a mesma área que a cor tem no quadro. Tons quase iguais são unidos, e um detalhe pequeno e vivo não se perde entre os fundos.</p>
+    </div>
+    <div id="frieze"></div>
+    <ul id="colors"></ul>
+
+    <div class="altars">
+      <div><div class="altar" data-harmony="complementary"></div><h3>Complementar</h3><p>A matiz oposta.</p></div>
+      <div><div class="altar" data-harmony="analogous"></div><h3>Análoga</h3><p>As matizes vizinhas.</p></div>
+      <div><div class="altar" data-harmony="triadic"></div><h3>Triádica</h3><p>Três matizes equidistantes.</p></div>
+      <div><div class="altar" data-harmony="monochromatic"></div><h3>Monocromática</h3><p>Mais clara, mais escura e mais suave.</p></div>
+    </div>
+
+    <div class="readable">
+      <div><h3>Texto que se lê sobre qualquer cor</h3><p>A Lazuli escolhe entre preto e branco e mede o contraste com o fundo. Quanto maior o número, mais fácil de ler.</p><p>AA e AAA são níveis da WCAG, a norma de acessibilidade da web: AA pede pelo menos 4,5, e AAA, o mais exigente, pelo menos 7.</p></div>
+      <div id="plaques"></div>
+    </div>
+  </div>
+</section>
+
+<section id="comparacao" class="salon">
+  <div class="wrap">
+    <div class="intro">
+      <h2>A mesma foto vista por quatro bibliotecas</h2>
+      <p>Paletas obtidas no servidor, com até 8 cores pedidas. O node-vibrant sempre devolve até 6 papéis, e o extract-colors decide sozinho quantas cores usar.</p>
+    </div>
+    <div class="works">{{works}}</div>
+  </div>
+  <div class="window">
+    <div class="wrap intro">
+      <h2>Cem fotos, cem paletas</h2>
+      <p>Cada coluna é uma foto da base usada nas médias, com as cores que a Lazuli encontrou na proporção em que aparecem. A base é uma foto a cada dez do catálogo do Picsum, sem escolha nossa. Percorra as colunas para ver a foto de cada uma.</p>
+    </div>
+    <div class="picker">
+      <div class="panes" aria-hidden="true">{{panes}}</div>
+      <div id="marker"></div>
+      <input id="pick" type="range" min="0" max="99" value="78" aria-label="Escolher uma das cem fotos">
+    </div>
+    <div class="wrap sample">
+      <div id="photo" role="img"></div>
+      <div><p id="credit"></p><div id="mix"></div><ul id="mixcolors"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="intro">
+      <h2>Mais rápida, e mais fiel às fotos testadas</h2>
+      <p>Todas as bibliotecas analisaram as mesmas cem fotos JPEG de 1600&nbsp;×&nbsp;1067. Em todos os gráficos, menor é melhor.</p>
+    </div>
+    {{swarm}}
+    <div class="charts">{{charts}}</div>
+    <div class="limits">
+      <div><h3>Demora mais para carregar no Node.js</h3><p>São {{loadLazuli}} ms, contra {{loadThief}} ms do Color Thief e {{loadExtract}} ms do extract-colors. A causa são os muitos arquivos do pacote, e a correção já está planejada.</p></div>
+      <div><h3>Não ajuda com AVIF muito grande</h3><p>No servidor, um arquivo de 4672 × 7008 leva cerca de {{avif}}&nbsp;s, quase tudo em decodificação. O extract-colors levou {{avifExtract}}&nbsp;s.</p></div>
+      <div><h3>Faz menos com vídeo</h3><p>O Color Thief também acompanha vídeo em tempo real, analisa regiões da imagem e lê cores Display P3.</p></div>
+    </div>
+    <div class="table">
+      <table>
+        <caption>Recursos de cada biblioteca</caption>
+        <thead><tr><th scope="col">Recurso</th><th scope="col">Lazuli</th><th scope="col">Color Thief</th><th scope="col">node-vibrant</th><th scope="col">extract-colors</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Escolher quantas cores</th><td>Sim</td><td>De 2 a 20</td><td>Não</td><td>Não</td></tr>
+          <tr><th scope="row">Cor de destaque ou papéis</th><td>Destaque, tom e intensidade</td><td>6 papéis</td><td>6 papéis</td><td>Não</td></tr>
+          <tr><th scope="row">Escala tonal e harmonias</th><td>Sim</td><td>Não</td><td>Não</td><td>Não</td></tr>
+          <tr><th scope="row">Contraste</th><td>WCAG</td><td>WCAG</td><td>Cor de texto</td><td>Não</td></tr>
+          <tr><th scope="row">Vídeo, regiões e P3</th><td>Não</td><td>Sim</td><td>Não</td><td>Não</td></tr>
+          <tr><th scope="row">Abrir arquivos no Node.js</th><td>Com Sharp ou outro à escolha</td><td>Com Sharp</td><td>Com Jimp, sem WebP e AVIF</td><td>Não, só pixels</td></tr>
+          <tr><th scope="row">Em disco, sem Sharp</th>{{disk}}</tr>
+          <tr><th scope="row">Pacotes instalados</th>{{packages}}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="method">Medido em Windows x64, com Node.js 22.15 e Chromium 156. Cada tempo é o melhor de várias rodadas intercaladas; a máquina oscilou até 2 vezes, então diferenças pequenas não contam. O erro de cor é a diferença CIEDE2000 média entre cada pixel e a cor mais próxima da paleta, e favorece paletas com mais cores: a média foi de {{counts}}. No servidor, parte da vantagem vem de a Lazuli pedir ao Sharp a imagem já reduzida. Configurado em RGB, o Color Thief cai para cerca de 41 ms, com o mesmo erro de cor. Tudo foi medido em um só computador.</p>
+  </div>
+</section>
+
+<section id="uso" class="usage">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Como usar</h2>
+      <p>A função é a mesma nos dois lados. O que muda é quem abre o arquivo de imagem antes de a Lazuli ler as cores.</p>
+    </div>
+    <div class="rooms">
+      <article class="room">
+        <h3>No navegador</h3>
+        <p>O próprio navegador abre a imagem.</p>
+        <ol class="path" aria-label="Caminho da imagem">
+          <li>Arquivo, URL ou &lt;img&gt;</li><li>Navegador</li><li>Lazuli</li><li>Paleta</li>
+        </ol>
+        <p class="needs"><strong>Não precisa de mais nada.</strong> Imagens de outro site só podem ser lidas se ele permitir (CORS).</p>
+        <h4>Com um arquivo ou uma URL</h4>
+        <pre><code>import { analyzeImage } from "lazuli/browser";
+
+const { dominant, accent, palette } =
+  await analyzeImage(file, { colors: 6 });
+
+palette[0].hex; // a cor que mais aparece</code></pre>
+        <h4>Com uma imagem da página</h4>
+        <pre><code>const image = document.querySelector("img");
+await image.decode();
+
+const { accent } = await analyzeImage(image);</code></pre>
+      </article>
+      <article class="room">
+        <h3>No servidor</h3>
+        <p>Node.js, Next.js e scripts de build. O Node.js não abre imagens sozinho.</p>
+        <ol class="path" aria-label="Caminho da imagem">
+          <li>Arquivo ou URL</li><li class="key">Sharp ou outro decodificador</li><li>Lazuli</li><li>Paleta</li>
+        </ol>
+        <p class="needs"><strong>Requer o Sharp ou outro decodificador.</strong> A Lazuli encontra sozinha o Sharp do seu projeto. O Next.js costuma trazê-lo; se faltar, rode <code>npm install sharp</code>.</p>
+        <h4>Com o Sharp</h4>
+        <pre><code>import { analyzeImage } from "lazuli/node";
+
+const { dominant, accent, palette } =
+  await analyzeImage(buffer, { colors: 6 });</code></pre>
+        <h4>Com outro decodificador</h4>
+        <pre><code>await analyzeImage(buffer, {
+  // recebe o arquivo e devolve os pixels
+  // em RGBA: { data, width, height }
+  decoder: (bytes) => openPixels(bytes),
+});</code></pre>
+      </article>
+    </div>
+    <h3 class="after">Com as cores em mãos</h3>
+    <p>Estas funções são iguais no navegador e no servidor, e não precisam de decodificador.</p>
+    <div class="codes">
+      <div><h4>Um tema a partir da imagem</h4><pre><code>import {
+  generateTonalScale, pickReadableColor,
+} from "lazuli";
+
+const scale = generateTonalScale(dominant.rgb);
+const background = scale[8]; // tom 800
+const text = pickReadableColor(background.rgb);</code></pre></div>
+      <div><h4>Harmonia e contraste</h4><pre><code>import {
+  checkContrast, generateHarmony,
+} from "lazuli";
+
+generateHarmony(dominant.rgb, "triadic");
+checkContrast(text, background.rgb);
+// { ratio, aa, aaLarge, aaa, aaaLarge }</code></pre></div>
+    </div>
+    <p class="notice">A Lazuli está em desenvolvimento e ainda não foi publicada no npm. Os testes passam no Node.js e no Chromium; Firefox e Safari ainda não foram verificados.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/damaso-0/lazuli">Código no GitHub</a>, com licença MIT.</p>
+    <p>As três pinturas foram desenhadas em código para esta página. A sua imagem é analisada no próprio navegador e não é enviada a lugar nenhum.</p>
+    <p>As fotos são do Unsplash, com o autor indicado junto de cada uma.</p>
+  </div>
+</footer>
+<div id="status" role="status"></div>
+<script type="application/json" id="photos">{{photos}}</script>
+<script type="module">{{script}}</script>
+</body>
+</html>
